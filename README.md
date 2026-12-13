@@ -2,7 +2,7 @@
 
 **Sahayak** is an adaptive, failure-aware LoRa mesh network for disaster-response communication in rural mountain and plains terrain.
 
-The project uses ESP32 field nodes and 868 MHz-class LoRa radios to provide infrastructure-independent emergency messaging through multi-hop forwarding. The software roadmap begins with a reliable packet protocol and telemetry pipeline before adding adaptive routing, proactive connectivity-risk assessment, human-relay integration, and base-station triage.
+The project uses ESP32 field nodes and 868 MHz-class LoRa radios to prototype infrastructure-independent emergency messaging through multi-hop forwarding. It includes firmware, a Python base station, and deterministic scenarios for comparing routing, failure recovery, and queue behavior.
 
 ## Current research direction
 
@@ -24,7 +24,7 @@ hardware/       Hardware notes, wiring references, and node-build information
 
 ## Development status
 
-The repository is currently at **Milestone 0: software foundation**. The first target is a two-node `HELLO -> ACK` exchange with machine-readable serial telemetry. Mesh forwarding and adaptive routing will be added only after this foundation is tested.
+The firmware implements neighbor discovery, multi-metric next-hop selection, bounded forwarding queues, duplicate suppression, and hop-by-hop acknowledgments. The base station can capture or replay structured telemetry, store events in SQLite, and compute experiment metrics. Controlled software runs cover failure-risk and priority handling. Field coverage, energy use, and route recovery on physical radios need measured validation.
 
 ## Initial node roles
 
@@ -48,6 +48,25 @@ The repository is currently at **Milestone 0: software foundation**. The first t
 8. Do not call graph redundancy recomputation physical node-lifetime prediction; use proactive connectivity-risk assessment unless a forecasting model is added.
 
 ## Getting started
+
+From the repository root, create a Python environment and run the software suite:
+
+```sh
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r base_station/requirements.txt pytest
+python -m pytest -q
+```
+
+To generate a routing comparison from a versioned scenario:
+
+```sh
+python -m simulation.run_comparison experiments/scenarios/routing_comparison.json \
+  --output experiments/processed_results/routing_comparison.csv
+```
+
+See the [firmware build guide](firmware/README.md) for the PlatformIO build,
+and the [base-station guide](base_station/README.md) for serial and replay commands.
 
 Read these files first:
 
@@ -74,5 +93,3 @@ Read these files first:
 - [`docs/software_only_plan.md`](docs/software_only_plan.md)
 - [`tests/README.md`](tests/README.md)
 - [`tests/hardware/two_node_pair_test.md`](tests/hardware/two_node_pair_test.md)
-
-The firmware scaffold is intentionally conservative. It does not yet implement the complete mesh algorithm. It establishes the packet format, serial telemetry, and a testable two-node communication foundation. The software-only simulator now supports deterministic routing comparisons and controlled failure-risk scenarios while physical hardware testing is postponed.

@@ -4,22 +4,37 @@ from __future__ import annotations
 
 import argparse
 import sys
-import time
 from pathlib import Path
 from typing import Iterable, TextIO
 
 from .logger import EventLogger
-from .packet_parser import Event, parse_event
+from .packet_parser import parse_event
+
+
+MAX_SERIAL_LINE_BYTES = 4096
 
 
 def lines_from_serial(port: str, baud: int) -> Iterable[str]:
     import serial  # Imported only when a real serial port is requested.
 
     with serial.Serial(port, baudrate=baud, timeout=1) as connection:
+        pending = bytearray()
+        discarding = False
         while True:
-            data = connection.readline()
-            if data:
-                yield data.decode("utf-8", errors="replace")
+            chunk = connection.read_until(size=MAX_SERIAL_LINE_BYTES + 1)
+            if not chunk:
+                continue
+            if not discarding:
+                if len(pending) + len(chunk) <= MAX_SERIAL_LINE_BYTES:
+                    pending.extend(chunk)
+                else:
+                    pending.clear()
+                    discarding = True
+            if chunk.endswith(b"\n"):
+                if not discarding:
+                    yield pending.decode("utf-8", errors="replace")
+                pending.clear()
+                discarding = False
 
 
 def lines_from_stdin(stream: TextIO) -> Iterable[str]:
