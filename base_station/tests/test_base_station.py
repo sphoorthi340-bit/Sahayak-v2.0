@@ -1,6 +1,8 @@
 from pathlib import Path
+from unittest.mock import patch
 
 from base_station.logger import EventLogger
+from base_station.main import MAX_SERIAL_LINE_BYTES, lines_from_serial, run
 from base_station.packet_parser import parse_event
 
 
@@ -46,3 +48,32 @@ def test_logger_persists_event(tmp_path: Path):
     reopened = EventLogger(database)
     assert reopened.count() == 1
     reopened.close()
+
+
+def test_serial_receiver_logs_a_line_split_by_timeouts(tmp_path: Path):
+    sample = (SAMPLE + "\r\n").encode()
+    with patch("serial.Serial") as serial:
+        connection = serial.return_value.__enter__.return_value
+        connection.read_until.side_effect = [sample[:18], b"", sample[18:]]
+        lines = lines_from_serial("fake", 115200)
+        logger = EventLogger(tmp_path / "serial.sqlite")
+        try:
+            assert run([next(lines)], logger) == 1
+            assert logger.count() == 1
+        finally:
+            lines.close()
+            logger.close()
+
+
+def test_serial_receiver_resumes_after_an_oversized_line():
+    valid = b"EVENT,type=STATUS,node=2\n"
+    with patch("serial.Serial") as serial:
+        connection = serial.return_value.__enter__.return_value
+        connection.read_until.side_effect = [
+            b"x" * MAX_SERIAL_LINE_BYTES, b"remaining bytes\n", valid,
+        ]
+        lines = lines_from_serial("fake", 115200)
+        try:
+            assert next(lines) == valid.decode()
+        finally:
+            lines.close()

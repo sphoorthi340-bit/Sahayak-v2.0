@@ -1,13 +1,15 @@
 # Sahayak Base Station
 
-The base station receives machine-readable telemetry from the gateway ESP32 over USB serial. The first milestone is intentionally command-line based: reliable parsing and logging are more important than a dashboard.
+The command-line base station receives machine-readable telemetry from the gateway ESP32 over USB serial and stores parsed events in SQLite.
 
 ## Install
+
+Run these commands from the repository root.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r base_station/requirements.txt
 ```
 
 ## Run with a real serial port
@@ -15,6 +17,10 @@ pip install -r requirements.txt
 ```bash
 python3 -m base_station.main --serial-port /dev/ttyUSB0 --baud 115200 --database experiments/raw_logs/sahayak.sqlite
 ```
+
+The serial receiver waits for the newline that terminates each event, including
+when a read times out midway through the line. It discards lines over 4,096 bytes
+and resumes at the next line boundary.
 
 ## Run with saved or piped input
 
@@ -24,4 +30,4 @@ printf '%s\n' 'EVENT,t_ms=10,node=2,type=HELLO,origin=2,seq=1,prev=255,next=255,
 
 ## Current scope
 
-The base-station milestone supports event parsing and durable SQLite logging. Topology analysis, priority triage, failure-risk assessment, experiment control, and plots are added in later milestones.
+The base station also includes replay, topology and risk analysis, priority triage, experiment metadata, and report generation. See [software validation](../docs/software_first_status.md) for deterministic scenarios and their evidence limits.
