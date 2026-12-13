@@ -1,5 +1,7 @@
 # Sahayak v2.0
 
+Repository owner: [S Shashank Sphoorthi](https://github.com/sphoorthi340-bit).
+
 **Sahayak** is an adaptive, failure-aware LoRa mesh network for disaster-response communication in rural mountain and plains terrain.
 
 The project uses ESP32 field nodes and 868 MHz-class LoRa radios to prototype infrastructure-independent emergency messaging through multi-hop forwarding. It includes firmware, a Python base station, and deterministic scenarios for comparing routing, failure recovery, and queue behavior.
@@ -77,7 +79,6 @@ Read these files first:
 - [`docs/human_relay.md`](docs/human_relay.md)
 - [`docs/priority_experiments.md`](docs/priority_experiments.md)
 - [`docs/progress_and_hardware_report.md`](docs/progress_and_hardware_report.md)
-- [`docs/friend_agent_handoff.md`](docs/friend_agent_handoff.md)
 - [`docs/pin_map.md`](docs/pin_map.md)
 - [`docs/test_plan.md`](docs/test_plan.md)
 - [`docs/decisions.md`](docs/decisions.md)
