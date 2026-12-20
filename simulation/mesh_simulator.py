@@ -61,6 +61,7 @@ class PacketResult:
     retries: int
     selected_path: tuple[int, ...]
     failure_reason: str | None = None
+    events: list[dict] = field(default_factory=list)
 
 
 class MeshModel:
@@ -158,14 +159,20 @@ def _attempt_path(model: MeshModel, path: tuple[int, ...], packet_id: int,
         return PacketResult(packet_id, strategy.value, False, 0, len(path) - 1,
                             0, path, "FAILED_NODE")
 
+    events = [{"type": "selected", "path": list(path)}]
     latency = 0
     retries = 0
     rng = random.Random(config.seed + packet_id)
-    for link in model.path_links(path):
+    for hop, link in enumerate(model.path_links(path)):
         delivered = False
         for attempt in range(config.max_retries + 1):
             latency += link.latency_ms
-            if rng.random() <= link.reliability:
+            success = rng.random() <= link.reliability
+            events.append({"type": "link_success" if success else "link_retry",
+                           "source": path[hop],
+                           "destination": path[hop + 1],
+                           "attempt": attempt + 1, "elapsed_ms": latency})
+            if success:
                 delivered = True
                 retries += attempt
                 break
@@ -173,10 +180,10 @@ def _attempt_path(model: MeshModel, path: tuple[int, ...], packet_id: int,
         if not delivered:
             return PacketResult(packet_id, strategy.value, False, latency,
                                 len(path) - 1, retries, path,
-                                "RETRY_LIMIT_REACHED")
+                                "RETRY_LIMIT_REACHED", events)
 
     return PacketResult(packet_id, strategy.value, True, latency,
-                        len(path) - 1, retries, path)
+                        len(path) - 1, retries, path, events=events)
 
 
 def run_simulation(model: MeshModel, strategy: Strategy,

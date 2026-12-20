@@ -6,6 +6,34 @@ Repository owner: [S Shashank Sphoorthi](https://github.com/sphoorthi340-bit).
 
 The project uses ESP32 field nodes and 868 MHz-class LoRa radios to prototype infrastructure-independent emergency messaging through multi-hop forwarding. It includes firmware, a Python base station, and deterministic scenarios for comparing routing, failure recovery, and queue behavior.
 
+## Interactive routing lab
+
+Replay a deterministic software report, fail the selected relay, then explicitly recompute the topology. The lab uses the actual public Python runner; it does not claim measured RF recovery or physical acknowledgment events.
+
+![Actual routing lab preview](docs/lab/preview-1440.png)
+
+Run `python -m simulation.export_showcase` to regenerate `docs/lab/trace.json`, then `python -m http.server --directory docs/lab 3000`. The fixture includes the source base SHA and exact simulator hash. Five scenario nodes are visible; no hidden relays are added. Fifty Python checks include fixture equality, node identities, real link order and terminal outcomes. Existing forwarding tests cover duplicate handling separately from this simulator.
+
+```mermaid
+flowchart LR
+  Scenario[Versioned public scenario] --> Runner[Python mesh simulator]
+  Runner --> Fixture[Seeded link attempts and outcome]
+  Fixture --> Replay[Browser replay and text log]
+  Firmware[ESP32 LoRa firmware] -. separate physical validation .-> Radio[Hardware evidence required]
+```
+
+| Version / mode | Radio and board | Topology and evidence |
+|---|---|---|
+| Public firmware | ESP32, 868 MHz-class LoRa per public docs | See firmware and hardware notes; not a measured deployment |
+| Routing lab | Software only; no radio | Five-node `routing_comparison.json`, seed 42; source revision/hash in fixture |
+| Separately reported college build | 433.92 MHz; configuration not verified here | Not represented by this animation |
+
+The score weights signal quality, hop count and queue load. Reliability and latency in this runner are assumptions. The failed-node run reports failure; the alternative path requires an explicit topology rerun. No automatic route recovery time is claimed. See [trace exporter](simulation/export_showcase.py), [runner](simulation/mesh_simulator.py) and [regression test](tests/simulation/test_showcase.py).
+
+### Static deployment
+
+GitHub Pages publishes only `docs/lab` through `showcase-pages.yml` after a main-branch change. Public repositories are eligible for free Pages; no paid services, secrets or keepalive traffic are used. The fixture is generated locally and checked before merge. Roll back by reverting this task's commit and rerunning the workflow. Desktop and emulated-phone captures are included; no physical-phone validation is claimed.
+
 ## Current research direction
 
 The core research direction is:

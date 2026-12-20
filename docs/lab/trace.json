@@ -1,0 +1,166 @@
+{
+  "source_revision": "c36d2c5909ad98d4c1a4fc3480232f227a9ce9ca",
+  "command": "python -m simulation.export_showcase",
+  "source": 5,
+  "destination": 1,
+  "simulator_sha256": "3113fc68f1372cd1090280381fe3e53bdcdae00d231be816df537c4b0f8ae96e",
+  "nodes": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "links": [
+    {
+      "source": 5,
+      "destination": 3,
+      "rssi_dbm": -95,
+      "latency_ms": 450,
+      "queue_length": 1
+    },
+    {
+      "source": 3,
+      "destination": 1,
+      "rssi_dbm": -90,
+      "latency_ms": 450,
+      "queue_length": 4
+    },
+    {
+      "source": 5,
+      "destination": 2,
+      "rssi_dbm": -100,
+      "latency_ms": 500,
+      "queue_length": 0
+    },
+    {
+      "source": 2,
+      "destination": 1,
+      "rssi_dbm": -93,
+      "latency_ms": 500,
+      "queue_length": 0
+    },
+    {
+      "source": 5,
+      "destination": 4,
+      "rssi_dbm": -88,
+      "latency_ms": 400,
+      "queue_length": 7
+    },
+    {
+      "source": 4,
+      "destination": 1,
+      "rssi_dbm": -98,
+      "latency_ms": 400,
+      "queue_length": 0
+    }
+  ],
+  "failed_node": 2,
+  "runs": {
+    "normal": {
+      "packet_id": 1,
+      "strategy": "adaptive",
+      "delivered": true,
+      "latency_ms": 1500,
+      "hops": 2,
+      "retries": 2,
+      "selected_path": [
+        5,
+        2,
+        1
+      ],
+      "failure_reason": null,
+      "events": [
+        {
+          "type": "selected",
+          "path": [
+            5,
+            2,
+            1
+          ]
+        },
+        {
+          "type": "link_success",
+          "source": 5,
+          "destination": 2,
+          "attempt": 1,
+          "elapsed_ms": 500
+        },
+        {
+          "type": "link_retry",
+          "source": 2,
+          "destination": 1,
+          "attempt": 1,
+          "elapsed_ms": 1000
+        },
+        {
+          "type": "link_success",
+          "source": 2,
+          "destination": 1,
+          "attempt": 2,
+          "elapsed_ms": 1500
+        }
+      ]
+    },
+    "disrupted": {
+      "packet_id": 1,
+      "strategy": "adaptive",
+      "delivered": false,
+      "latency_ms": 0,
+      "hops": 2,
+      "retries": 0,
+      "selected_path": [
+        5,
+        2,
+        1
+      ],
+      "failure_reason": "FAILED_NODE",
+      "events": []
+    },
+    "recomputed": {
+      "packet_id": 1,
+      "strategy": "adaptive",
+      "delivered": true,
+      "latency_ms": 1200,
+      "hops": 2,
+      "retries": 2,
+      "selected_path": [
+        5,
+        4,
+        1
+      ],
+      "failure_reason": null,
+      "events": [
+        {
+          "type": "selected",
+          "path": [
+            5,
+            4,
+            1
+          ]
+        },
+        {
+          "type": "link_success",
+          "source": 5,
+          "destination": 4,
+          "attempt": 1,
+          "elapsed_ms": 400
+        },
+        {
+          "type": "link_retry",
+          "source": 4,
+          "destination": 1,
+          "attempt": 1,
+          "elapsed_ms": 800
+        },
+        {
+          "type": "link_success",
+          "source": 4,
+          "destination": 1,
+          "attempt": 2,
+          "elapsed_ms": 1200
+        }
+      ]
+    }
+  }
+}
