@@ -1,5 +1,7 @@
 # Sahayak v2.0
 
+[Explore the routing trace](https://sphoorthi340-bit.github.io/Tech-Portfolio-Website/demos/mesh/) · [How it works](https://sphoorthi340-bit.github.io/Tech-Portfolio-Website/projects/mesh/)
+
 Repository owner: [S Shashank Sphoorthi](https://github.com/sphoorthi340-bit).
 
 **Sahayak** is an adaptive, failure-aware LoRa mesh network for disaster-response communication in rural mountain and plains terrain.
@@ -10,7 +12,9 @@ The project uses ESP32 field nodes and 868 MHz-class LoRa radios to prototype in
 
 Replay a deterministic software report, fail the selected relay, then explicitly recompute the topology. The lab uses the actual public Python runner; it does not claim measured RF recovery or physical acknowledgment events.
 
-![Actual routing lab preview](docs/lab/preview-1440.png)
+![Deterministic software route replay captured from the working build](docs/lab/walkthrough.gif)
+
+Static fallback: Actual routing lab preview](docs/lab/preview-1440.png)
 
 Run `python -m simulation.export_showcase` to regenerate `docs/lab/trace.json`, then `python -m http.server --directory docs/lab 3000`. The fixture includes the source base SHA and exact simulator hash. Five scenario nodes are visible; no hidden relays are added. Fifty Python checks include fixture equality, node identities, real link order and terminal outcomes. Existing forwarding tests cover duplicate handling separately from this simulator.
 
