@@ -32,7 +32,7 @@ The score weights signal quality, hop count and queue load. Reliability and late
 
 ### Static deployment
 
-GitHub Pages publishes only `docs/lab` through `showcase-pages.yml` after a main-branch change. Public repositories are eligible for free Pages; no paid services, secrets or keepalive traffic are used. The fixture is generated locally and checked before merge. Roll back by reverting this task's commit and rerunning the workflow. Desktop and emulated-phone captures are included; no physical-phone validation is claimed.
+The existing portfolio GitHub Pages site will distribute a copy of `docs/lab` under its demo catalogue; repository-level Pages configuration is unavailable to the current integration. Public repositories are eligible for free Pages; no paid services, secrets or keepalive traffic are used. The fixture is generated locally and checked before merge. Roll back by reverting this task's commit and republishing the portfolio artifact. Desktop and emulated-phone captures are included; no physical-phone validation is claimed.
 
 ## Current research direction
 
