@@ -14,7 +14,7 @@ Replay a deterministic software report, fail the selected relay, then explicitly
 
 ![Deterministic software route replay captured from the working build](docs/lab/walkthrough.gif)
 
-Static fallback: Actual routing lab preview](docs/lab/preview-1440.png)
+Static fallback: ![Actual routing lab preview](docs/lab/preview-1440.png)
 
 Run `python -m simulation.export_showcase` to regenerate `docs/lab/trace.json`, then `python -m http.server --directory docs/lab 3000`. The fixture includes the source base SHA and exact simulator hash. Five scenario nodes are visible; no hidden relays are added. Fifty Python checks include fixture equality, node identities, real link order and terminal outcomes. Existing forwarding tests cover duplicate handling separately from this simulator.
 
